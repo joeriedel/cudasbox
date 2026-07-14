@@ -57,4 +57,7 @@ The Makefile picks up any `.cu` file under `src/` automatically.
 - `saxpy` - `y = a*x + y`. Ground truth: `cublasSaxpy`.
 - `matmul` - 1024x1024 matrix multiply. Ground truth: `cublasSgemm`
   (pedantic math mode, so it's a true fp32 reference).
+- `scan` - inclusive prefix sum. Ground truth: `thrust::inclusive_scan`.
+  Custom `scan_kernel()` in `src/kernels/scan.cu` is an unimplemented stub -
+  fill it in; `verify()` will FAIL until it's correct.
 # cudasbox
